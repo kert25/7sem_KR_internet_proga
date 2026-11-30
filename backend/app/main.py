@@ -1,105 +1,65 @@
-"""FastAPI entry point for the algorithm correctness proving system."""
+"""FastAPI entry point of the ProofLab backend."""
 
-from fastapi import FastAPI, HTTPException, status
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api import admin, algorithms, attempts, auth
 from app.core.config import get_settings
-from app.schemas.algorithm import (
-    AlgorithmDetail,
-    AlgorithmSummary,
-    ProofVerificationRequest,
-    ProofVerificationResponse,
-)
-from app.services.algorithm_catalog import get_algorithm, list_algorithms
-from app.services.proof_runner import ProofRunner
-from app.services.proof_templates import get_proof_template
+from app.db import SessionLocal, create_schema
+from app.db.seed import seed_initial_data
 
 
-app = FastAPI(
-    title="Algorithm Correctness Prover API",
-    version="0.1.0",
-    description=(
-        "API веб-системы автоматизированной проверки корректности алгоритмов "
-        "на основе интерактивного theorem proving."
-    ),
-)
-settings = get_settings()
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=settings.cors_origins,
-    allow_credentials=True,
-    allow_methods=["GET", "POST", "PATCH", "DELETE"],
-    allow_headers=["Content-Type", "Authorization"],
-)
+@asynccontextmanager
+async def lifespan(_application: FastAPI) -> AsyncIterator[None]:
+    """Prepare the schema and the initial catalogue before serving requests."""
+
+    settings = get_settings()
+    if settings.bootstrap_schema:
+        create_schema()
+    if settings.seed_initial_data:
+        with SessionLocal() as session:
+            seed_initial_data(session)
+    yield
 
 
-@app.get("/health", tags=["system"])
-def health_check() -> dict[str, str]:
-    """Provide a lightweight endpoint for local and container health checks."""
+def create_app() -> FastAPI:
+    """Build the ASGI application with routers, CORS and health check."""
 
-    return {"status": "ok"}
-
-
-@app.get(
-    f"{settings.api_prefix}/algorithms",
-    response_model=list[AlgorithmSummary],
-    tags=["algorithms"],
-)
-def read_algorithms() -> list[AlgorithmSummary]:
-    """Return published algorithm cards from the initial catalog."""
-
-    return list(list_algorithms())
-
-
-@app.get(
-    f"{settings.api_prefix}/algorithms/{{slug}}",
-    response_model=AlgorithmDetail,
-    tags=["algorithms"],
-)
-def read_algorithm(slug: str) -> AlgorithmDetail:
-    """Return the full educational specification for one algorithm."""
-
-    algorithm = get_algorithm(slug)
-    if algorithm is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Алгоритм не найден.",
-        )
-    return algorithm
-
-
-@app.post(
-    f"{settings.api_prefix}/algorithms/{{slug}}/verify",
-    response_model=ProofVerificationResponse,
-    tags=["proofs"],
-)
-def verify_proof(slug: str, payload: ProofVerificationRequest) -> ProofVerificationResponse:
-    """Verify a proof block against the approved Lean template for an algorithm."""
-
-    if get_algorithm(slug) is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Алгоритм не найден.",
-        )
-
-    template = get_proof_template(slug)
-    if template is None:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="Для этого алгоритма формальная модель ещё не добавлена.",
-        )
-
-    try:
-        result = ProofRunner(get_settings()).verify(template, payload.proof_code)
-    except ValueError as error:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=str(error),
-        ) from error
-
-    return ProofVerificationResponse(
-        status=result.status,
-        duration_ms=result.duration_ms,
-        diagnostic=result.diagnostic,
-        engine_available=result.engine_available,
+    settings = get_settings()
+    application = FastAPI(
+        title="ProofLab API",
+        version="1.0.0",
+        description=(
+            "API веб-системы автоматической проверки корректности алгоритмов "
+            "на основе интерактивного доказательства теорем в Lean 4."
+        ),
+        lifespan=lifespan,
     )
+    application.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origins,
+        allow_credentials=True,
+        allow_methods=["GET", "POST", "PATCH", "PUT", "DELETE"],
+        allow_headers=["Content-Type"],
+    )
+
+    application.include_router(auth.router, prefix=settings.api_prefix)
+    application.include_router(algorithms.router, prefix=settings.api_prefix)
+    application.include_router(attempts.router, prefix=settings.api_prefix)
+    application.include_router(admin.router, prefix=settings.api_prefix)
+
+    @application.get("/health", tags=["system"])
+    def health_check() -> dict[str, str]:
+        """Lightweight liveness probe used by the interface and by deployment."""
+
+        return {"status": "ok"}
+
+    return application
+
+
+app = create_app()

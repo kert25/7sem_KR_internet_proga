@@ -1,107 +1,46 @@
-"""Initial in-memory catalog used before the database layer is introduced."""
+"""Database-backed access to the algorithm catalogue."""
 
-from collections.abc import Iterable
+from __future__ import annotations
 
-from app.schemas.algorithm import AlgorithmDetail, AlgorithmSummary
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
-
-_CATALOG: dict[str, AlgorithmDetail] = {
-    "maximum-in-list": AlgorithmDetail(
-        slug="maximum-in-list",
-        title="Поиск максимума в списке",
-        category="Обработка последовательностей",
-        difficulty="Начальный",
-        short_description=(
-            "Поиск наибольшего значения в непустой последовательности "
-            "натуральных чисел."
-        ),
-        description=(
-            "Алгоритм последовательно просматривает элементы списка и хранит "
-            "текущий максимум. Корректность основывается на инварианте: после "
-            "обработки префикса текущий максимум не меньше каждого элемента "
-            "этого префикса."
-        ),
-        input_data="Непустой список натуральных чисел.",
-        output_data="Натуральное число — максимум входного списка.",
-        preconditions="Входной список содержит хотя бы один элемент.",
-        postconditions=(
-            "Каждый элемент входного списка не больше результата алгоритма. "
-            "Это свойство формально доказано в текущей версии."
-        ),
-        invariant_description=(
-            "После обработки первых i элементов переменная maximum равна "
-            "максимуму обработанного префикса."
-        ),
-        pseudocode=(
-            "maximum ← first(values)\n"
-            "for each value in values after first(values):\n"
-            "    if value > maximum:\n"
-            "        maximum ← value\n"
-            "return maximum"
-        ),
-        default_proof=(
-            "by\n"
-            "  exact member_le_maximumFrom initial value tail membership\n"
-        ),
-    ),
-    "linear-search": AlgorithmDetail(
-        slug="linear-search",
-        title="Линейный поиск",
-        category="Поиск",
-        difficulty="Начальный",
-        short_description=(
-            "Последовательный поиск значения в списке с проверкой "
-            "корректности найденного индекса."
-        ),
-        description=(
-            "Алгоритм проверяет элементы списка слева направо. Формальная "
-            "спецификация связывает успешный результат с существованием "
-            "искомого значения по возвращённому индексу."
-        ),
-        input_data="Список натуральных чисел и искомое натуральное число.",
-        output_data=(
-            "Индекс найденного элемента или специальное значение, "
-            "обозначающее отсутствие элемента."
-        ),
-        preconditions="Дополнительные предусловия отсутствуют.",
-        postconditions=(
-            "Если возвращён индекс, элемент по нему равен искомому значению; "
-            "если элемент не найден, искомое значение отсутствует в списке."
-        ),
-        invariant_description=(
-            "Перед проверкой элемента с индексом i искомое значение "
-            "отсутствует в префиксе длины i."
-        ),
-        pseudocode=(
-            "for index, value in enumerate(values):\n"
-            "    if value = target:\n"
-            "        return index\n"
-            "return not_found"
-        ),
-        default_proof="by\n  simp\n",
-    ),
-}
+from app.db.models import Algorithm
+from app.schemas.algorithm import AlgorithmWrite
 
 
-def list_algorithms() -> Iterable[AlgorithmSummary]:
-    """Return catalog cards in stable title order."""
+def list_algorithms(session: Session, *, include_unpublished: bool = False) -> list[Algorithm]:
+    """Return catalogue cards ordered by title."""
 
-    return sorted(
-        (
-            AlgorithmSummary(
-                slug=algorithm.slug,
-                title=algorithm.title,
-                category=algorithm.category,
-                short_description=algorithm.short_description,
-                difficulty=algorithm.difficulty,
-            )
-            for algorithm in _CATALOG.values()
-        ),
-        key=lambda algorithm: algorithm.title,
-    )
+    statement = select(Algorithm).order_by(Algorithm.title)
+    if not include_unpublished:
+        statement = statement.where(Algorithm.is_published.is_(True))
+    return list(session.scalars(statement).all())
 
 
-def get_algorithm(slug: str) -> AlgorithmDetail | None:
-    """Find an algorithm by public slug."""
+def get_algorithm(session: Session, slug: str) -> Algorithm | None:
+    """Find one algorithm card by its public slug."""
 
-    return _CATALOG.get(slug)
+    return session.scalar(select(Algorithm).where(Algorithm.slug == slug))
+
+
+def create_algorithm(session: Session, payload: AlgorithmWrite) -> Algorithm:
+    """Insert a new algorithm card; the caller checks slug uniqueness."""
+
+    algorithm = Algorithm(**payload.model_dump())
+    session.add(algorithm)
+    session.commit()
+    session.refresh(algorithm)
+    return algorithm
+
+
+def replace_algorithm(
+    session: Session, algorithm: Algorithm, payload: AlgorithmWrite
+) -> Algorithm:
+    """Replace every editable field of an existing card."""
+
+    for field, value in payload.model_dump().items():
+        setattr(algorithm, field, value)
+    session.commit()
+    session.refresh(algorithm)
+    return algorithm
