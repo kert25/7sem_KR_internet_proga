@@ -109,8 +109,8 @@ class Report:
             fmt = style.paragraph_format
             fmt.line_spacing_rule = WD_LINE_SPACING.EXACTLY
             fmt.line_spacing = LINE_SPACING
-            fmt.space_before = Pt(21)
-            fmt.space_after = Pt(21)
+            fmt.space_before = Pt(14)
+            fmt.space_after = Pt(14)
             fmt.first_line_indent = INDENT
             fmt.keep_with_next = True
 
@@ -263,7 +263,7 @@ class Report:
 
         spacer = self.doc.add_paragraph()
         spacer.paragraph_format.first_line_indent = Cm(0)
-        spacer.paragraph_format.line_spacing = Pt(12)
+        spacer.paragraph_format.line_spacing = Pt(6)
 
     def figure(self, filename: str, caption: str, width_cm: float = 16.0) -> None:
         self.figure_number += 1
