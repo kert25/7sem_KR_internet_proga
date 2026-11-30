@@ -129,7 +129,9 @@ h4 {
 }
 
 .primary-button,
-.algorithm-card button {
+.secondary-button,
+.danger-button,
+.card-link {
   border: 0;
   border-radius: 9px;
   cursor: pointer;
@@ -229,14 +231,16 @@ h4 {
   line-height: 1.55;
 }
 
-.algorithm-card button {
+.card-link {
+  display: inline-block;
   margin-top: 21px;
   padding: 0;
   color: var(--accent);
   background: transparent;
+  text-decoration: none;
 }
 
-.algorithm-card button:hover {
+.card-link:hover {
   color: var(--accent-hover);
 }
 
@@ -252,6 +256,20 @@ h4 {
 .notice-error {
   border-color: #d68a8a;
   color: #9a3333;
+}
+
+.notice-hint {
+  border-style: solid;
+  border-color: var(--border-strong);
+  background: var(--accent-soft);
+  color: #2a4a86;
+}
+
+.notice-ok {
+  border-style: solid;
+  border-color: #8dbda4;
+  color: #245c3d;
+  background: #eef8f1;
 }
 
 .workspace-grid {
@@ -433,5 +451,336 @@ textarea:focus {
 
   .editor-actions p {
     text-align: left;
+  }
+}
+
+/* --- Общие управляющие элементы --- */
+.text-link {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--border-strong);
+  color: var(--heading);
+  background: var(--surface-soft);
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.secondary-button:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+
+.secondary-button:disabled,
+.danger-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.danger-button {
+  padding: 10px 14px;
+  border: 1px solid #e4bcbc;
+  color: #9a3333;
+  background: #fbecec;
+  font-size: 0.88rem;
+}
+
+.danger-button:hover {
+  background: #f7dcdc;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.workspace-heading {
+  margin-top: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.field span {
+  color: var(--heading);
+  font-weight: 700;
+}
+
+.field input {
+  padding: 11px 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  outline: none;
+  color: var(--text);
+  background: var(--surface);
+  font: inherit;
+}
+
+.field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* --- Каталог: блок преимуществ --- */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.feature {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface);
+}
+
+.feature p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+/* --- История запусков --- */
+.history-block {
+  margin-top: 24px;
+}
+
+.history-block h4 {
+  margin-top: 0;
+}
+
+.run-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.run-table th,
+.run-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.run-table th {
+  color: var(--muted);
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-success {
+  color: #1f5c3b;
+  background: #e3f3e9;
+}
+
+.badge-warning {
+  color: #8a4b12;
+  background: #fbeedf;
+}
+
+.badge-danger {
+  color: #93393a;
+  background: #fbe7e7;
+}
+
+.badge-neutral {
+  color: var(--muted);
+  background: var(--surface-soft);
+}
+
+/* --- Список попыток --- */
+.attempt-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attempt-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.attempt-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.attempt-title {
+  color: var(--heading);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.attempt-title:hover {
+  color: var(--accent);
+}
+
+.attempt-main p {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+}
+
+.attempt-actions {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+/* --- Аутентификация --- */
+.auth-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.auth-card {
+  width: min(440px, 100%);
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.auth-form .primary-button {
+  align-self: flex-start;
+  margin-top: 18px;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-top: 18px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+}
+
+.tab {
+  flex: 1;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--muted);
+  background: transparent;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab-active {
+  color: var(--heading);
+  background: var(--surface);
+  box-shadow: 0 1px 4px rgb(23 40 78 / 10%);
+}
+
+/* --- Шапка и подвал --- */
+.user-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-name {
+  color: var(--heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.user-box .nav-login {
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+
+.site-footer {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.site-footer p {
+  margin: 0 0 6px;
+}
+
+.site-footer a {
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .attempt-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .attempt-actions {
+    width: 100%;
+  }
+
+  .site-header nav {
+    gap: 12px;
+  }
+
+  .user-box {
+    gap: 8px;
   }
 }
