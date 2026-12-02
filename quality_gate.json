@@ -1,0 +1,157 @@
+{
+  "schema": "course-works/quality-gate/1",
+  "checked_at": "2026-12-02T11:43:57Z",
+  "checks": [
+    {
+      "name": "config",
+      "status": "ok",
+      "detail": "тема, студент, группа, дисциплина и методичка заполнены"
+    },
+    {
+      "name": "structure",
+      "status": "ok",
+      "detail": "все 18 разделов на месте и в порядке"
+    },
+    {
+      "name": "numbering",
+      "status": "ok",
+      "detail": "разделы и подразделы пронумерованы верно"
+    },
+    {
+      "name": "format",
+      "status": "ok",
+      "detail": "A4, поля, Times New Roman 14, интервал 21 pt, номер страницы справа внизу"
+    },
+    {
+      "name": "volume",
+      "status": "error",
+      "detail": "основной текст 27 стр. (с 4 по 30): больше 25"
+    },
+    {
+      "name": "figures",
+      "status": "ok",
+      "detail": "8 рисунков, подписи и ссылки на месте"
+    },
+    {
+      "name": "tables",
+      "status": "ok",
+      "detail": "8 таблиц, подписи и ссылки на месте"
+    },
+    {
+      "name": "formulas",
+      "status": "ok",
+      "detail": "1 формул с номерами и ссылками"
+    },
+    {
+      "name": "bibliography",
+      "status": "ok",
+      "detail": "16 источников"
+    },
+    {
+      "name": "appendix",
+      "status": "ok",
+      "detail": "листинг: 585 строк монокодом"
+    },
+    {
+      "name": "stages",
+      "status": "ok",
+      "detail": "стадии ТЗ, эскизный, технический, рабочий проект и внедрение отражены"
+    },
+    {
+      "name": "control-example",
+      "status": "ok",
+      "detail": "контрольный пример: 3078 знаков с результатами"
+    },
+    {
+      "name": "presentation",
+      "status": "ok",
+      "detail": "15 слайдов"
+    },
+    {
+      "name": "speech",
+      "status": "ok",
+      "detail": "доклад 773 слов ≈ 5.9 мин"
+    },
+    {
+      "name": "evidence",
+      "status": "ok",
+      "detail": "1 доказательств привязано к версии DOCX"
+    },
+    {
+      "name": "commands",
+      "status": "warning",
+      "detail": "в конфиге нет команд tests/build/lint — код не проверялся"
+    },
+    {
+      "name": "traceability",
+      "status": "ok",
+      "detail": "8 требований прослеживаются до разделов и кода"
+    }
+  ],
+  "pages": {
+    "total": 43,
+    "sections": {
+      "ВВЕДЕНИЕ": {
+        "start": 4,
+        "end": 5,
+        "pages": 2
+      },
+      "1 АНАЛИЗ ПРЕДМЕТНОЙ ОБЛАСТИ": {
+        "start": 6,
+        "end": 9,
+        "pages": 4
+      },
+      "2 ТЕХНИЧЕСКОЕ ЗАДАНИЕ": {
+        "start": 10,
+        "end": 13,
+        "pages": 4
+      },
+      "3 МОДЕЛИРОВАНИЕ И РАЗРАБОТКА ВЕБ-ПРИЛОЖЕНИЯ": {
+        "start": 14,
+        "end": 20,
+        "pages": 7
+      },
+      "4 ОПИСАНИЕ ВЕБ-ПРИЛОЖЕНИЯ": {
+        "start": 21,
+        "end": 23,
+        "pages": 3
+      },
+      "5 ИНСТРУКЦИЯ ПО ЭКСПЛУАТАЦИИ ВЕБ-ПРИЛОЖЕНИЯ": {
+        "start": 24,
+        "end": 28,
+        "pages": 5
+      },
+      "ЗАКЛЮЧЕНИЕ": {
+        "start": 29,
+        "end": 30,
+        "pages": 2
+      },
+      "СПИСОК ИСПОЛЬЗОВАННОЙ ЛИТЕРАТУРЫ": {
+        "start": 31,
+        "end": 32,
+        "pages": 2
+      },
+      "ПРИЛОЖЕНИЕ А. ЛИСТИНГ КЛЮЧЕВЫХ МОДУЛЕЙ": {
+        "start": 33,
+        "end": 43,
+        "pages": 11
+      }
+    },
+    "missing_sections": []
+  },
+  "manifest": {
+    "_course.json": "2ed352a9bea552c4a138617e955b3ac3c6b80673e64011b98878f3f51008114a",
+    "_course_state.json": "ba496f339e1d4477f8ab9e2896ed13cc8fa6cfad65c1ea20fc259a2d249b8ed8",
+    "docs/Пояснительная_записка.docx": "b15d2bfb406939d21260bdac93329cc9d364ee528354a5a21fdf7021f655299a",
+    "docs/Пояснительная_записка.pdf": "468ccd93bb5ddf5cab9b70a0ced35689d1bb7def7921580be752b14ae9a2bb43",
+    "docs/slides.json": "b86867a3854e4d99f85f54c9c6826b0de829b45d0421e6bd00bc325297410a38",
+    "docs/requirements.json": "4e714acf7023737d824f5008cfddd5b7fe3771b5c026f7a20c9c3b6ac82f22cd",
+    "docs/screenshots/01-catalog.png": "18241c354e0777c15e596b168293f886212290ba171f08d5fcad952aee533501"
+  },
+  "errors": [
+    "volume"
+  ],
+  "warnings": [
+    "commands"
+  ]
+}

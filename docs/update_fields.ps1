@@ -9,6 +9,18 @@
 # the second pass applies the compact formatting to the regenerated field.
 
 $ErrorActionPreference = 'Stop'
+
+# Word открывает относительные пути от собственного рабочего каталога, а не от
+# каталога вызывающего: превращаем пути в абсолютные относительно корня проекта.
+$ProjectRoot = Split-Path -Parent $PSScriptRoot
+function Resolve-ProjectPath([string]$Value) {
+    if ([System.IO.Path]::IsPathRooted($Value)) { return $Value }
+    return [System.IO.Path]::GetFullPath((Join-Path $ProjectRoot $Value))
+}
+$Docx = Resolve-ProjectPath $Docx
+$Pdf = Resolve-ProjectPath $Pdf
+
+
 $word = New-Object -ComObject Word.Application
 $word.Visible = $false
 $word.DisplayAlerts = 0

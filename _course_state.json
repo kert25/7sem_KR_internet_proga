@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "stages": {
+    "tz": {
+      "status": "completed",
+      "artifacts": [],
+      "notes": []
+    },
+    "draft": {
+      "status": "completed",
+      "artifacts": [],
+      "notes": []
+    },
+    "tech": {
+      "status": "completed",
+      "artifacts": [],
+      "notes": []
+    },
+    "work": {
+      "status": "ready_for_review",
+      "artifacts": [
+        "docs/screenshots/01-catalog.png"
+      ],
+      "notes": []
+    },
+    "deploy": {
+      "status": "not_started",
+      "artifacts": [],
+      "notes": []
+    }
+  },
+  "documents": {
+    "report": {
+      "status": "not_started"
+    },
+    "presentation": {
+      "status": "not_started"
+    },
+    "speech": {
+      "status": "not_started"
+    },
+    "review": {
+      "status": "not_started"
+    }
+  },
+  "next_step": "вычитать записку и согласовать с руководителем; тесты и сборка кода не запускались",
+  "verification": {},
+  "evidence": [
+    {
+      "path": "docs/screenshots/01-catalog.png",
+      "docx_sha256": "b15d2bfb406939d21260bdac93329cc9d364ee528354a5a21fdf7021f655299a",
+      "added_at": "2026-12-02T11:43:40Z"
+    }
+  ],
+  "project_notes": [
+    "ПЗ собирается своим пайплайном docs/build_report.py, скилл его не переписывает",
+    "Объём 27 стр. оставлен как есть: у одногруппников примерно столько же, подтверждено пользователем 02.12.2026; мера подсчёта — main_text"
+  ]
+}

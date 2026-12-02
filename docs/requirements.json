@@ -1,0 +1,68 @@
+{
+  "requirements": [
+    {
+      "id": "FR-01",
+      "title": "Аутентификация: регистрация, вход, выход, серверные сессии",
+      "section": "4.2 Описание логической структуры",
+      "code": ["backend/app/api/auth.py", "backend/app/services/auth.py"],
+      "test": ["backend/tests/test_auth.py"],
+      "status": "done"
+    },
+    {
+      "id": "FR-02",
+      "title": "Каталог алгоритмов с описанием и спецификациями",
+      "section": "4.1 Функциональное назначение",
+      "code": ["backend/app/api/algorithms.py", "backend/app/services/algorithm_catalog.py"],
+      "test": ["backend/tests/test_catalog.py"],
+      "status": "done"
+    },
+    {
+      "id": "FR-03",
+      "title": "Формальные модели алгоритмов в Lean 4",
+      "section": "3.3 Формализация алгоритмов в Lean 4",
+      "code": ["lean/ProofLab/Basic.lean", "lean/ProofLab/LinearSearch.lean"],
+      "test": ["backend/tests/test_catalog.py"],
+      "status": "done"
+    },
+    {
+      "id": "FR-04",
+      "title": "Попытки доказательств: создание, изменение, удаление",
+      "section": "4.2 Описание логической структуры",
+      "code": ["backend/app/api/attempts.py", "backend/app/services/attempts.py"],
+      "test": ["backend/tests/test_attempts.py"],
+      "status": "done"
+    },
+    {
+      "id": "FR-05",
+      "title": "Серверная проверка доказательства с таймаутом и изоляцией",
+      "section": "3.4 Алгоритм проверки доказательства",
+      "code": ["backend/app/services/proof_runner.py"],
+      "test": ["backend/tests/test_proof_runner.py", "backend/tests/test_proofs.py"],
+      "status": "done"
+    },
+    {
+      "id": "FR-06",
+      "title": "Автоматический поиск доказательства по библиотеке тактик",
+      "section": "3.5 Автоматический поиск доказательства",
+      "code": ["backend/app/services/proof_runner.py", "backend/app/services/proof_templates.py"],
+      "test": ["backend/tests/test_proofs.py"],
+      "status": "done"
+    },
+    {
+      "id": "FR-07",
+      "title": "История запусков и показ диагностики Lean",
+      "section": "5.2 Выполнение приложения",
+      "code": ["backend/app/api/attempts.py", "frontend/src/pages/AttemptsPage.tsx"],
+      "test": ["backend/tests/test_attempts.py"],
+      "status": "done"
+    },
+    {
+      "id": "FR-08",
+      "title": "Административное управление каталогом алгоритмов",
+      "section": "2.2 Требования к веб-приложению",
+      "code": ["backend/app/api/admin.py"],
+      "test": [],
+      "status": "partial"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "university": [
+    "МИНОБРНАУКИ РОССИИ",
+    "Федеральное государственное бюджетное образовательное учреждение высшего образования",
+    "«Тульский государственный университет»"
+  ],
+  "institute": "Институт прикладной математики и компьютерных наук",
+  "department": "Кафедра «Информационная безопасность»",
+  "discipline": "Интернет-программирование",
+  "student": "К. Лаукерт",
+  "group": "220032-11",
+  "teacher": "",
+  "teacher_title": "",
+  "city": "Тула",
+  "year": "2026",
+  "variant": "",
+  "theme": "Разработка системы автоматического доказательства корректности алгоритмов на основе интерактивного theorem proving",
+  "methodical_guide": "КР__Интернет_программирование.pdf",
+  "git": true,
+  "report": {
+    "docx": "docs/Пояснительная_записка.docx",
+    "pdf": "docs/Пояснительная_записка.pdf",
+    "build": "py -m docs.build_report",
+    "pdf_build": "powershell -NoProfile -ExecutionPolicy Bypass -File docs/update_fields.ps1 -Docx docs/Пояснительная_записка.docx -Pdf docs/Пояснительная_записка.pdf",
+    "volume": {
+      "min_pages": 20,
+      "max_pages": 25,
+      "measure": "main_text"
+    },
+    "sections": [
+      {
+        "level": 1,
+        "title": "ВВЕДЕНИЕ"
+      },
+      {
+        "level": 1,
+        "title": "1 АНАЛИЗ ПРЕДМЕТНОЙ ОБЛАСТИ",
+        "number": "1"
+      },
+      {
+        "level": 1,
+        "title": "2 ТЕХНИЧЕСКОЕ ЗАДАНИЕ",
+        "number": "2"
+      },
+      {
+        "level": 2,
+        "title": "2.1 Назначение разработки",
+        "number": "2.1"
+      },
+      {
+        "level": 2,
+        "title": "2.2 Требования к веб-приложению",
+        "number": "2.2"
+      },
+      {
+        "level": 2,
+        "title": "2.3 Стадии и этапы разработки",
+        "number": "2.3"
+      },
+      {
+        "level": 1,
+        "title": "3 МОДЕЛИРОВАНИЕ И РАЗРАБОТКА ВЕБ-ПРИЛОЖЕНИЯ",
+        "number": "3"
+      },
+      {
+        "level": 1,
+        "title": "4 ОПИСАНИЕ ВЕБ-ПРИЛОЖЕНИЯ",
+        "number": "4"
+      },
+      {
+        "level": 2,
+        "title": "4.1 Функциональное назначение",
+        "number": "4.1"
+      },
+      {
+        "level": 2,
+        "title": "4.2 Описание логической структуры",
+        "number": "4.2"
+      },
+      {
+        "level": 2,
+        "title": "4.3 Входные и выходные данные",
+        "number": "4.3"
+      },
+      {
+        "level": 1,
+        "title": "5 ИНСТРУКЦИЯ ПО ЭКСПЛУАТАЦИИ ВЕБ-ПРИЛОЖЕНИЯ",
+        "number": "5"
+      },
+      {
+        "level": 2,
+        "title": "5.1 Назначение приложения",
+        "number": "5.1"
+      },
+      {
+        "level": 2,
+        "title": "5.2 Выполнение приложения",
+        "number": "5.2"
+      },
+      {
+        "level": 2,
+        "title": "5.3 Описание контрольного примера",
+        "number": "5.3"
+      },
+      {
+        "level": 1,
+        "title": "ЗАКЛЮЧЕНИЕ"
+      },
+      {
+        "level": 1,
+        "title": "СПИСОК ИСПОЛЬЗОВАННОЙ ЛИТЕРАТУРЫ"
+      },
+      {
+        "level": 1,
+        "title": "ПРИЛОЖЕНИЕ"
+      }
+    ],
+    "font": "Times New Roman",
+    "size_pt": 14,
+    "line_spacing_pt": 21,
+    "margins_cm": {
+      "left": 3.0,
+      "right": 1.5,
+      "top": 2.0,
+      "bottom": 2.0
+    },
+    "min_sources": 10,
+    "min_code_lines": 100
+  },
+  "documents": {
+    "presentation": {
+      "path": "docs/Презентация.pptx",
+      "slides": "docs/slides.json",
+      "min_slides": 10,
+      "max_slides": 20
+    },
+    "speech": {
+      "path": "docs/Доклад.md",
+      "min_minutes": 5,
+      "max_minutes": 10,
+      "words_per_minute": 130
+    },
+    "review": {
+      "path": "docs/Рецензия.docx",
+      "required": false
+    }
+  },
+  "commands": {},
+  "requirements": "docs/requirements.json"
+}

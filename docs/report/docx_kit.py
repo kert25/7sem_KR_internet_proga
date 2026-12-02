@@ -43,6 +43,12 @@ def _set_style_font(style, name: str, size: Pt, bold: bool) -> None:
     if rfonts is None:
         rfonts = OxmlElement("w:rFonts")
         rpr.append(rfonts)
+    # Тематические шрифты шаблона (majorHAnsi и т. п.) приоритетнее явного
+    # w:ascii, поэтому у стиля заголовка их нужно снять, иначе Word рисует
+    # заголовки Calibri вместо Times New Roman.
+    for attribute in ("w:asciiTheme", "w:hAnsiTheme", "w:eastAsiaTheme", "w:cstheme"):
+        if rfonts.get(qn(attribute)) is not None:
+            del rfonts.attrib[qn(attribute)]
     for attribute in ("w:ascii", "w:hAnsi", "w:eastAsia", "w:cs"):
         rfonts.set(qn(attribute), name)
 
