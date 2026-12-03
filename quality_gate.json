@@ -1,6 +1,6 @@
 {
   "schema": "course-works/quality-gate/1",
-  "checked_at": "2026-12-03T15:40:15Z",
+  "checked_at": "2026-12-03T15:46:54Z",
   "checks": [
     {
       "name": "config",
@@ -56,6 +56,11 @@
       "name": "images",
       "status": "warning",
       "detail": "не используются в записке: docs/images/fig-attempts.png, docs/images/fig-login.png"
+    },
+    {
+      "name": "figure-spec",
+      "status": "ok",
+      "detail": "data-model: кегль после вставки ≈ 8.9 pt (при 16 см)"
     },
     {
       "name": "tables",
@@ -165,10 +170,10 @@
     "missing_sections": []
   },
   "manifest": {
-    "_course.json": "0ab4d8b8ddcf1cec20c96c666f475944df8d754bf66fb6d9cc1d1e50f94abc74",
-    "_course_state.json": "ba496f339e1d4477f8ab9e2896ed13cc8fa6cfad65c1ea20fc259a2d249b8ed8",
-    "docs/Пояснительная_записка.docx": "b15d2bfb406939d21260bdac93329cc9d364ee528354a5a21fdf7021f655299a",
-    "docs/Пояснительная_записка.pdf": "468ccd93bb5ddf5cab9b70a0ced35689d1bb7def7921580be752b14ae9a2bb43",
+    "_course.json": "3da96a9717df2b7bf7e0bb4bce67cdd9e3e713c8a8587fbd00d6bc13f0517829",
+    "_course_state.json": "1093226c52faa6c7814446d78ebc19584b7109edefe71b8fcdad87ef2480de24",
+    "docs/Пояснительная_записка.docx": "fb7aade348e036af2993585bf6bbaa658b1c988bf6de239009a49f6e96a46f3b",
+    "docs/Пояснительная_записка.pdf": "de7122570d704001f0d96b63ad5bc10995dde381dc17c59d2e2cf7f25214d9dd",
     "docs/slides.json": "b86867a3854e4d99f85f54c9c6826b0de829b45d0421e6bd00bc325297410a38",
     "docs/requirements.json": "4e714acf7023737d824f5008cfddd5b7fe3771b5c026f7a20c9c3b6ac82f22cd",
     "docs/screenshots/01-catalog.png": "18241c354e0777c15e596b168293f886212290ba171f08d5fcad952aee533501"

@@ -1,0 +1,52 @@
+{
+  "style": {"font": 15, "title": 17},
+  "figures": [
+    {
+      "name": "data-model",
+      "kind": "er",
+      "tables": [
+        {
+          "name": "users",
+          "x": 20,
+          "y": 30,
+          "w": 230,
+          "columns": ["id PK", "email UNIQUE", "display_name", "password_hash", "role", "…"]
+        },
+        {
+          "name": "user_sessions",
+          "x": 520,
+          "y": 30,
+          "w": 230,
+          "columns": ["token_fingerprint PK", "user_id FK", "expires_at", "…"]
+        },
+        {
+          "name": "algorithms",
+          "x": 20,
+          "y": 280,
+          "w": 230,
+          "columns": ["id PK", "slug UNIQUE", "title", "proof_template", "…"]
+        },
+        {
+          "name": "proof_attempts",
+          "x": 270,
+          "y": 180,
+          "w": 230,
+          "columns": ["id PK", "user_id FK", "algorithm_id FK", "title", "…"]
+        },
+        {
+          "name": "proof_runs",
+          "x": 270,
+          "y": 450,
+          "w": 230,
+          "columns": ["id PK", "attempt_id FK", "mode", "status", "duration_ms"]
+        }
+      ],
+      "relations": [
+        {"from": "users", "to": "user_sessions"},
+        {"from": "users", "to": "proof_attempts"},
+        {"from": "algorithms", "to": "proof_attempts"},
+        {"from": "proof_attempts", "to": "proof_runs"}
+      ]
+    }
+  ]
+}
