@@ -1,6 +1,6 @@
 {
   "schema": "course-works/quality-gate/1",
-  "checked_at": "2026-12-03T16:41:46Z",
+  "checked_at": "2026-12-03T16:54:54Z",
   "checks": [
     {
       "name": "config",
@@ -20,7 +20,7 @@
     {
       "name": "format",
       "status": "ok",
-      "detail": "A4, поля, Times New Roman 14, интервал 21 pt, номер страницы справа внизу"
+      "detail": "A4, поля, Times New Roman 14, интервал 21 pt, номер страницы по «center» с 3-й страницы"
     },
     {
       "name": "fonts",
@@ -299,10 +299,10 @@
     }
   ],
   "manifest": {
-    "_course.json": "0f52371f56fff33cb34a441ade84535ddd3c15e776a4361869ecb64b743d1bc3",
-    "_course_state.json": "d4f369aa1dc400e46f980e032d8e2c9dcd136d87916a6241fc915b22a4afd8be",
-    "docs/Пояснительная_записка.docx": "6192ffd15e8aaf3ea5744aba86c06c6fcb0d9af546788e72e7aacf03645f6cec",
-    "docs/Пояснительная_записка.pdf": "759871056cd01a3bb542e271a1b894b7c8cbe46557f17910c76968176f32caf3",
+    "_course.json": "cf2e54917563373c50b71391bbcfd296f5d265f46c34f6e6e64b54d6689bf14a",
+    "_course_state.json": "f5b80d7984d3f1cc722902ed029c99dd4b114aa97065642cec22548a394ef770",
+    "docs/Пояснительная_записка.docx": "bb407704339cc4ae24db8e42687257c829bba58a64d20e6a322bc96737eda9ab",
+    "docs/Пояснительная_записка.pdf": "3a482fec4da2bf6825375d998a42f157c38b3e92eec0b0e0e44c8b7238b35a0d",
     "docs/slides.json": "b86867a3854e4d99f85f54c9c6826b0de829b45d0421e6bd00bc325297410a38",
     "docs/requirements.json": "4e714acf7023737d824f5008cfddd5b7fe3771b5c026f7a20c9c3b6ac82f22cd",
     "docs/screenshots/01-catalog.png": "18241c354e0777c15e596b168293f886212290ba171f08d5fcad952aee533501",

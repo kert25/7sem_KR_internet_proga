@@ -140,6 +140,10 @@
       "models": [
         "backend/app/db/models.py"
       ]
+    },
+    "page_number": {
+      "align": "center",
+      "skip_pages": 2
     }
   },
   "documents": {

@@ -243,8 +243,9 @@ def task_page(report: Report) -> None:
 
 
 def contents_page(report: Report) -> None:
-    """Heading plus a TOC field that Word fills with real page numbers."""
+    """Содержание: с этой страницы начинается нумерация, поле TOC заполнит Word."""
 
+    report.begin_page_numbering()
     _line(report, "Содержание", bold=True)
     _gap(report)
     report.toc()

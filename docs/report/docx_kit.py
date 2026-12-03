@@ -2,7 +2,7 @@
 
 The formatting follows the department guide: A4, margins 30/15/20/20 mm, Times New
 Roman 14 pt, exact 21 pt line spacing, justified text, 12.5 mm first-line indent and
-page numbers in the bottom-right corner.
+page numbers centred at the bottom from the table of contents on.
 """
 
 from __future__ import annotations
@@ -95,7 +95,8 @@ class Report:
         section.right_margin = Cm(1.5)
         section.top_margin = Cm(2)
         section.bottom_margin = Cm(2)
-        section.different_first_page_header_footer = True
+        # Титул и бланк задания идут без колонтитула: нумерация начинается с содержания.
+        section.different_first_page_header_footer = False
 
     def _setup_styles(self) -> None:
         normal = self.doc.styles["Normal"]
@@ -141,11 +142,25 @@ class Report:
             fmt.alignment = WD_ALIGN_PARAGRAPH.LEFT
 
     def _setup_footer(self) -> None:
+        """Титул и бланк задания — без номера страницы."""
+
         footer = self.doc.sections[0].footer
+        footer.is_linked_to_previous = False
+        for paragraph in footer.paragraphs:
+            for run in list(paragraph.runs):
+                run._r.getparent().remove(run._r)
+
+    def begin_page_numbering(self) -> None:
+        """Новая секция с содержания: номер по центру, нумерация сквозная."""
+
+        section = self.doc.add_section(WD_SECTION.NEW_PAGE)
+        section.different_first_page_header_footer = False
+        footer = section.footer
+        footer.is_linked_to_previous = False
         paragraph = footer.paragraphs[0]
-        paragraph.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+        paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
         paragraph.paragraph_format.first_line_indent = Cm(0)
-        _add_field(paragraph, "PAGE")
+        _add_field(paragraph, " PAGE ")
         for run in paragraph.runs:
             _set_run_font(run, FONT, Pt(12), False)
 
