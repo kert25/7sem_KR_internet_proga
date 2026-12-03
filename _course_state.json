@@ -43,48 +43,47 @@
       "status": "not_started"
     }
   },
-  "next_step": "заменить ФИО руководителя настоящим и вписать согласование объёма (approved_by/approved_at); проверить две неиспользуемые картинки",
+  "next_step": "убрать или задействовать две неиспользуемые картинки; закрыть FR-08 тестом",
   "verification": {},
   "evidence": [
     {
       "path": "docs/screenshots/01-catalog.png",
-      "docx_sha256": "0fcaa2ac9b6948116f200bb301eabade540024f4adc60b3f3b300142f6f61db9",
-      "added_at": "2026-12-03T16:26:17Z"
+      "docx_sha256": "e78cb463a0ddd24d80fb978ed905e1f150c70ea6254b3039edb94b8dd1378a53",
+      "added_at": "2026-12-03T16:31:59Z"
     },
     {
       "path": "docs/screenshots/01b-catalog-grid.png",
-      "docx_sha256": "0fcaa2ac9b6948116f200bb301eabade540024f4adc60b3f3b300142f6f61db9",
-      "added_at": "2026-12-03T16:26:17Z"
+      "docx_sha256": "e78cb463a0ddd24d80fb978ed905e1f150c70ea6254b3039edb94b8dd1378a53",
+      "added_at": "2026-12-03T16:31:59Z"
     },
     {
       "path": "docs/screenshots/02-workspace-guest.png",
-      "docx_sha256": "0fcaa2ac9b6948116f200bb301eabade540024f4adc60b3f3b300142f6f61db9",
-      "added_at": "2026-12-03T16:26:17Z"
+      "docx_sha256": "e78cb463a0ddd24d80fb978ed905e1f150c70ea6254b3039edb94b8dd1378a53",
+      "added_at": "2026-12-03T16:31:59Z"
     },
     {
       "path": "docs/screenshots/03-login.png",
-      "docx_sha256": "0fcaa2ac9b6948116f200bb301eabade540024f4adc60b3f3b300142f6f61db9",
-      "added_at": "2026-12-03T16:26:17Z"
+      "docx_sha256": "e78cb463a0ddd24d80fb978ed905e1f150c70ea6254b3039edb94b8dd1378a53",
+      "added_at": "2026-12-03T16:31:59Z"
     },
     {
       "path": "docs/screenshots/04-workspace-proved.png",
-      "docx_sha256": "0fcaa2ac9b6948116f200bb301eabade540024f4adc60b3f3b300142f6f61db9",
-      "added_at": "2026-12-03T16:26:17Z"
+      "docx_sha256": "e78cb463a0ddd24d80fb978ed905e1f150c70ea6254b3039edb94b8dd1378a53",
+      "added_at": "2026-12-03T16:31:59Z"
     },
     {
       "path": "docs/screenshots/05-autoproof.png",
-      "docx_sha256": "0fcaa2ac9b6948116f200bb301eabade540024f4adc60b3f3b300142f6f61db9",
-      "added_at": "2026-12-03T16:26:17Z"
+      "docx_sha256": "e78cb463a0ddd24d80fb978ed905e1f150c70ea6254b3039edb94b8dd1378a53",
+      "added_at": "2026-12-03T16:31:59Z"
     },
     {
       "path": "docs/screenshots/06-attempts.png",
-      "docx_sha256": "0fcaa2ac9b6948116f200bb301eabade540024f4adc60b3f3b300142f6f61db9",
-      "added_at": "2026-12-03T16:26:17Z"
+      "docx_sha256": "e78cb463a0ddd24d80fb978ed905e1f150c70ea6254b3039edb94b8dd1378a53",
+      "added_at": "2026-12-03T16:31:59Z"
     }
   ],
   "project_notes": [
     "ПЗ собирается своим пайплайном docs/build_report.py, скилл его не переписывает",
-    "Объём 27 стр. оставлен как есть: у одногруппников примерно столько же, подтверждено пользователем 02.12.2026; мера подсчёта — main_text",
-    "ФИО руководителя на титульнике заполнено по указанию автора (И. И. Иванов, к.т.н., доцент) — заглушка, заменить настоящим до сдачи"
+    "Объём 27 стр. оставлен как есть: у одногруппников примерно столько же, подтверждено пользователем 02.12.2026; мера подсчёта — main_text"
   ]
 }

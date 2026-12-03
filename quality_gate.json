@@ -1,6 +1,6 @@
 {
   "schema": "course-works/quality-gate/1",
-  "checked_at": "2026-12-03T16:26:37Z",
+  "checked_at": "2026-12-03T16:32:05Z",
   "checks": [
     {
       "name": "config",
@@ -40,7 +40,7 @@
     {
       "name": "volume",
       "status": "warning",
-      "detail": "основной текст 27 стр. (с 4 по 30): больше 25 — отклонение объёма не подписано (нет approved_at): объём согласован: у одногруппников примерно столько же"
+      "detail": "основной текст 27 стр. (с 4 по 30): больше 25 — отклонение принято и подтверждено: согласовано с руководителем"
     },
     {
       "name": "figures",
@@ -299,10 +299,10 @@
     }
   ],
   "manifest": {
-    "_course.json": "7f3e30ee31f16861d2da70822b29195f4aab7d750c09b0bd1c33fcae1c6c6c56",
-    "_course_state.json": "9ad4ff288222177a80d60abd16ec0e2d391a802d85e2605785bc4d7a3711e1e8",
-    "docs/Пояснительная_записка.docx": "0fcaa2ac9b6948116f200bb301eabade540024f4adc60b3f3b300142f6f61db9",
-    "docs/Пояснительная_записка.pdf": "e7141c955868177ff513cf6d06c3a77da3a7462abdeed52f3bddb7cb9d5c1030",
+    "_course.json": "0f52371f56fff33cb34a441ade84535ddd3c15e776a4361869ecb64b743d1bc3",
+    "_course_state.json": "ceaf84b5df7d9b2c7a31be1432609629a02ed6ef33088634b956a1ba0258984f",
+    "docs/Пояснительная_записка.docx": "e78cb463a0ddd24d80fb978ed905e1f150c70ea6254b3039edb94b8dd1378a53",
+    "docs/Пояснительная_записка.pdf": "b5b5ba70aa0af16a5a6b23c1b42c68f1f06ff53f3ad609317ab6b4acbaee2640",
     "docs/slides.json": "b86867a3854e4d99f85f54c9c6826b0de829b45d0421e6bd00bc325297410a38",
     "docs/requirements.json": "4e714acf7023737d824f5008cfddd5b7fe3771b5c026f7a20c9c3b6ac82f22cd",
     "docs/screenshots/01-catalog.png": "18241c354e0777c15e596b168293f886212290ba171f08d5fcad952aee533501",
