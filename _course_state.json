@@ -48,38 +48,38 @@
   "evidence": [
     {
       "path": "docs/screenshots/01-catalog.png",
-      "docx_sha256": "bb407704339cc4ae24db8e42687257c829bba58a64d20e6a322bc96737eda9ab",
-      "added_at": "2026-12-03T16:54:49Z"
+      "docx_sha256": "3343164f043bc674f398fa52d7ad7b99ad497f6755e64eddc79b1c48642dbfb0",
+      "added_at": "2026-12-03T17:42:30Z"
     },
     {
       "path": "docs/screenshots/01b-catalog-grid.png",
-      "docx_sha256": "bb407704339cc4ae24db8e42687257c829bba58a64d20e6a322bc96737eda9ab",
-      "added_at": "2026-12-03T16:54:49Z"
+      "docx_sha256": "3343164f043bc674f398fa52d7ad7b99ad497f6755e64eddc79b1c48642dbfb0",
+      "added_at": "2026-12-03T17:42:30Z"
     },
     {
       "path": "docs/screenshots/02-workspace-guest.png",
-      "docx_sha256": "bb407704339cc4ae24db8e42687257c829bba58a64d20e6a322bc96737eda9ab",
-      "added_at": "2026-12-03T16:54:49Z"
+      "docx_sha256": "3343164f043bc674f398fa52d7ad7b99ad497f6755e64eddc79b1c48642dbfb0",
+      "added_at": "2026-12-03T17:42:30Z"
     },
     {
       "path": "docs/screenshots/03-login.png",
-      "docx_sha256": "bb407704339cc4ae24db8e42687257c829bba58a64d20e6a322bc96737eda9ab",
-      "added_at": "2026-12-03T16:54:49Z"
+      "docx_sha256": "3343164f043bc674f398fa52d7ad7b99ad497f6755e64eddc79b1c48642dbfb0",
+      "added_at": "2026-12-03T17:42:30Z"
     },
     {
       "path": "docs/screenshots/04-workspace-proved.png",
-      "docx_sha256": "bb407704339cc4ae24db8e42687257c829bba58a64d20e6a322bc96737eda9ab",
-      "added_at": "2026-12-03T16:54:49Z"
+      "docx_sha256": "3343164f043bc674f398fa52d7ad7b99ad497f6755e64eddc79b1c48642dbfb0",
+      "added_at": "2026-12-03T17:42:30Z"
     },
     {
       "path": "docs/screenshots/05-autoproof.png",
-      "docx_sha256": "bb407704339cc4ae24db8e42687257c829bba58a64d20e6a322bc96737eda9ab",
-      "added_at": "2026-12-03T16:54:49Z"
+      "docx_sha256": "3343164f043bc674f398fa52d7ad7b99ad497f6755e64eddc79b1c48642dbfb0",
+      "added_at": "2026-12-03T17:42:30Z"
     },
     {
       "path": "docs/screenshots/06-attempts.png",
-      "docx_sha256": "bb407704339cc4ae24db8e42687257c829bba58a64d20e6a322bc96737eda9ab",
-      "added_at": "2026-12-03T16:54:49Z"
+      "docx_sha256": "3343164f043bc674f398fa52d7ad7b99ad497f6755e64eddc79b1c48642dbfb0",
+      "added_at": "2026-12-03T17:42:30Z"
     }
   ],
   "project_notes": [
