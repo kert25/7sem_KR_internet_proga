@@ -10,11 +10,11 @@
   "discipline": "Интернет-программирование",
   "student": "К. Лаукерт",
   "group": "220032-11",
-  "teacher": "",
-  "teacher_title": "",
+  "teacher": "И. И. Иванов",
+  "teacher_title": "к.т.н., доцент",
   "city": "Тула",
   "year": "2026",
-  "variant": "",
+  "variant": "9",
   "theme": "Разработка системы автоматического доказательства корректности алгоритмов на основе интерактивного theorem proving",
   "methodical_guide": "КР__Интернет_программирование.pdf",
   "git": true,
@@ -160,6 +160,13 @@
       "required": false
     }
   },
-  "commands": {},
-  "requirements": "docs/requirements.json"
+  "commands": {
+    "tests": ".venv\\Scripts\\python.exe -m pytest backend -q"
+  },
+  "requirements": "docs/requirements.json",
+  "commands_allow_skip": {
+    "tests": [
+      "engine_unavailable"
+    ]
+  }
 }

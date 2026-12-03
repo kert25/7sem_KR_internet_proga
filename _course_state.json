@@ -43,17 +43,48 @@
       "status": "not_started"
     }
   },
-  "next_step": "вычитать записку и согласовать с руководителем; тесты и сборка кода не запускались",
+  "next_step": "заменить ФИО руководителя настоящим и вписать согласование объёма (approved_by/approved_at); проверить две неиспользуемые картинки",
   "verification": {},
   "evidence": [
     {
       "path": "docs/screenshots/01-catalog.png",
-      "docx_sha256": "fb7aade348e036af2993585bf6bbaa658b1c988bf6de239009a49f6e96a46f3b",
-      "added_at": "2026-12-03T15:46:53Z"
+      "docx_sha256": "0fcaa2ac9b6948116f200bb301eabade540024f4adc60b3f3b300142f6f61db9",
+      "added_at": "2026-12-03T16:26:17Z"
+    },
+    {
+      "path": "docs/screenshots/01b-catalog-grid.png",
+      "docx_sha256": "0fcaa2ac9b6948116f200bb301eabade540024f4adc60b3f3b300142f6f61db9",
+      "added_at": "2026-12-03T16:26:17Z"
+    },
+    {
+      "path": "docs/screenshots/02-workspace-guest.png",
+      "docx_sha256": "0fcaa2ac9b6948116f200bb301eabade540024f4adc60b3f3b300142f6f61db9",
+      "added_at": "2026-12-03T16:26:17Z"
+    },
+    {
+      "path": "docs/screenshots/03-login.png",
+      "docx_sha256": "0fcaa2ac9b6948116f200bb301eabade540024f4adc60b3f3b300142f6f61db9",
+      "added_at": "2026-12-03T16:26:17Z"
+    },
+    {
+      "path": "docs/screenshots/04-workspace-proved.png",
+      "docx_sha256": "0fcaa2ac9b6948116f200bb301eabade540024f4adc60b3f3b300142f6f61db9",
+      "added_at": "2026-12-03T16:26:17Z"
+    },
+    {
+      "path": "docs/screenshots/05-autoproof.png",
+      "docx_sha256": "0fcaa2ac9b6948116f200bb301eabade540024f4adc60b3f3b300142f6f61db9",
+      "added_at": "2026-12-03T16:26:17Z"
+    },
+    {
+      "path": "docs/screenshots/06-attempts.png",
+      "docx_sha256": "0fcaa2ac9b6948116f200bb301eabade540024f4adc60b3f3b300142f6f61db9",
+      "added_at": "2026-12-03T16:26:17Z"
     }
   ],
   "project_notes": [
     "ПЗ собирается своим пайплайном docs/build_report.py, скилл его не переписывает",
-    "Объём 27 стр. оставлен как есть: у одногруппников примерно столько же, подтверждено пользователем 02.12.2026; мера подсчёта — main_text"
+    "Объём 27 стр. оставлен как есть: у одногруппников примерно столько же, подтверждено пользователем 02.12.2026; мера подсчёта — main_text",
+    "ФИО руководителя на титульнике заполнено по указанию автора (И. И. Иванов, к.т.н., доцент) — заглушка, заменить настоящим до сдачи"
   ]
 }

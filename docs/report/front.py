@@ -2,16 +2,56 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from docx.shared import Pt
 
 from docs.report.docx_kit import Report
 
-TITLE = (
-    "Разработка системы автоматического доказательства корректности алгоритмов "
-    "на основе интерактивного theorem proving"
-)
-STUDENT = "К. Лаукерт"
-GROUP = "220032-11"
+CONFIG = Path(__file__).resolve().parents[2] / "_course.json"
+
+# Значения титульника и бланка задания — только из _course.json: константы в
+# генераторе расходятся с конфигом незаметно, и гейт ловит это уже на сдаче.
+# Константы ниже — аварийный запас на случай сборки без конфига.
+FALLBACK = {
+    "theme": (
+        "Разработка системы автоматического доказательства корректности алгоритмов "
+        "на основе интерактивного theorem proving"
+    ),
+    "student": "К. Лаукерт",
+    "group": "220032-11",
+    "teacher": "",
+    "teacher_title": "",
+    "variant": "",
+    "city": "Тула",
+    "year": "2026",
+}
+
+
+def _context() -> dict:
+    """Прочитать контекст из _course.json; без файла — аварийные значения."""
+
+    try:
+        payload = json.loads(CONFIG.read_text(encoding="utf-8-sig"))
+    except (OSError, json.JSONDecodeError):
+        return dict(FALLBACK)
+    values = {}
+    for key in FALLBACK:
+        value = payload.get(key)
+        values[key] = str(value).strip() if isinstance(value, str) and value.strip() else ""
+    return values
+
+
+_CONTEXT = _context()
+TITLE = _CONTEXT["theme"]
+STUDENT = _CONTEXT["student"]
+GROUP = _CONTEXT["group"]
+TEACHER = _CONTEXT["teacher"]
+TEACHER_TITLE = _CONTEXT["teacher_title"]
+VARIANT = str(_CONTEXT["variant"])
+CITY = _CONTEXT["city"]
+YEAR = str(_CONTEXT["year"])
 
 
 def _center(report: Report, text: str, *, bold: bool = False, size: Pt = Pt(14)) -> None:
@@ -53,7 +93,13 @@ def title_page(report: Report) -> None:
         size=Pt(8),
     )
     report.p()
-    _form(report, "Руководитель ____________________ ________________ ________________")
+    supervisor = "Руководитель "
+    if TEACHER_TITLE:
+        supervisor += TEACHER_TITLE + " "
+    supervisor += "____________________ ________________"
+    if TEACHER:
+        supervisor += " " + TEACHER
+    _form(report, supervisor)
     _form(
         report,
         "                  (должность и ученая степень)                    (подпись и дата)                 (инициалы и фамилия)",
@@ -63,7 +109,7 @@ def title_page(report: Report) -> None:
     for _ in range(3):
         report.p()
 
-    _center(report, "ТУЛА 2026")
+    _center(report, f"{CITY.upper()} {YEAR}".rstrip())
 
     report.page_break()
 
@@ -79,10 +125,11 @@ def task_page(report: Report) -> None:
     report.p()
     _form(report, "ТЕМА: " + TITLE, size=Pt(14))
     report.p()
+    variant = f"индивидуальный вариант № {VARIANT}" if VARIANT else "индивидуальный вариант № ____"
     _form(
         report,
         "Исходные данные: методические указания по выполнению курсовой работы; "
-        "индивидуальный вариант № 9; инструмент интерактивного доказательства теорем "
+        f"{variant}; инструмент интерактивного доказательства теорем "
         "Lean 4; документация Lean, FastAPI, SQLAlchemy, React.",
         size=Pt(14),
     )

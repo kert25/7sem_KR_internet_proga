@@ -1,6 +1,6 @@
 {
   "schema": "course-works/quality-gate/1",
-  "checked_at": "2026-12-03T15:47:45Z",
+  "checked_at": "2026-12-03T16:26:37Z",
   "checks": [
     {
       "name": "config",
@@ -40,7 +40,7 @@
     {
       "name": "volume",
       "status": "warning",
-      "detail": "основной текст 27 стр. (с 4 по 30): больше 25 — отклонение принято (пользователь, 2026-12-02): объём согласован: у одногруппников примерно столько же"
+      "detail": "основной текст 27 стр. (с 4 по 30): больше 25 — отклонение объёма не подписано (нет approved_at): объём согласован: у одногруппников примерно столько же"
     },
     {
       "name": "figures",
@@ -105,17 +105,17 @@
     {
       "name": "evidence",
       "status": "ok",
-      "detail": "1 доказательств привязано к версии DOCX"
+      "detail": "привязано 7 из 7 снимков к версии DOCX"
     },
     {
-      "name": "commands",
+      "name": "command:tests",
       "status": "warning",
-      "detail": "в конфиге нет команд tests/build/lint — код не проверялся"
+      "detail": "«.venv\\Scripts\\python.exe -m pytest backend -q»: проверено 22 из 28, 6 не выполнимо в этой среде (engine_unavailable)"
     },
     {
       "name": "traceability",
-      "status": "ok",
-      "detail": "8 требований прослеживаются до разделов и кода"
+      "status": "warning",
+      "detail": "требования покрыты не полностью: FR-08: статус partial: требование реализовано или проверено не полностью"
     }
   ],
   "pages": {
@@ -169,19 +169,155 @@
     },
     "missing_sections": []
   },
+  "traceability": [
+    {
+      "id": "FR-01",
+      "title": "Аутентификация: регистрация, вход, выход, серверные сессии",
+      "section": "4.2 Описание логической структуры",
+      "code": [
+        "backend/app/api/auth.py",
+        "backend/app/services/auth.py"
+      ],
+      "test": [
+        "backend/tests/test_auth.py"
+      ],
+      "declared_status": "done",
+      "problems": [],
+      "warnings": [],
+      "status": "ok"
+    },
+    {
+      "id": "FR-02",
+      "title": "Каталог алгоритмов с описанием и спецификациями",
+      "section": "4.1 Функциональное назначение",
+      "code": [
+        "backend/app/api/algorithms.py",
+        "backend/app/services/algorithm_catalog.py"
+      ],
+      "test": [
+        "backend/tests/test_catalog.py"
+      ],
+      "declared_status": "done",
+      "problems": [],
+      "warnings": [],
+      "status": "ok"
+    },
+    {
+      "id": "FR-03",
+      "title": "Формальные модели алгоритмов в Lean 4",
+      "section": "3.3 Формализация алгоритмов в Lean 4",
+      "code": [
+        "lean/ProofLab/Basic.lean",
+        "lean/ProofLab/LinearSearch.lean"
+      ],
+      "test": [
+        "backend/tests/test_catalog.py"
+      ],
+      "declared_status": "done",
+      "problems": [],
+      "warnings": [],
+      "status": "ok"
+    },
+    {
+      "id": "FR-04",
+      "title": "Попытки доказательств: создание, изменение, удаление",
+      "section": "4.2 Описание логической структуры",
+      "code": [
+        "backend/app/api/attempts.py",
+        "backend/app/services/attempts.py"
+      ],
+      "test": [
+        "backend/tests/test_attempts.py"
+      ],
+      "declared_status": "done",
+      "problems": [],
+      "warnings": [],
+      "status": "ok"
+    },
+    {
+      "id": "FR-05",
+      "title": "Серверная проверка доказательства с таймаутом и изоляцией",
+      "section": "3.4 Алгоритм проверки доказательства",
+      "code": [
+        "backend/app/services/proof_runner.py"
+      ],
+      "test": [
+        "backend/tests/test_proof_runner.py",
+        "backend/tests/test_proofs.py"
+      ],
+      "declared_status": "done",
+      "problems": [],
+      "warnings": [],
+      "status": "ok"
+    },
+    {
+      "id": "FR-06",
+      "title": "Автоматический поиск доказательства по библиотеке тактик",
+      "section": "3.5 Автоматический поиск доказательства",
+      "code": [
+        "backend/app/services/proof_runner.py",
+        "backend/app/services/proof_templates.py"
+      ],
+      "test": [
+        "backend/tests/test_proofs.py"
+      ],
+      "declared_status": "done",
+      "problems": [],
+      "warnings": [],
+      "status": "ok"
+    },
+    {
+      "id": "FR-07",
+      "title": "История запусков и показ диагностики Lean",
+      "section": "5.2 Выполнение приложения",
+      "code": [
+        "backend/app/api/attempts.py",
+        "frontend/src/pages/AttemptsPage.tsx"
+      ],
+      "test": [
+        "backend/tests/test_attempts.py"
+      ],
+      "declared_status": "done",
+      "problems": [],
+      "warnings": [],
+      "status": "ok"
+    },
+    {
+      "id": "FR-08",
+      "title": "Административное управление каталогом алгоритмов",
+      "section": "2.2 Требования к веб-приложению",
+      "code": [
+        "backend/app/api/admin.py"
+      ],
+      "test": [],
+      "declared_status": "partial",
+      "problems": [],
+      "warnings": [
+        "статус partial: требование реализовано или проверено не полностью"
+      ],
+      "status": "warning"
+    }
+  ],
   "manifest": {
-    "_course.json": "3da96a9717df2b7bf7e0bb4bce67cdd9e3e713c8a8587fbd00d6bc13f0517829",
-    "_course_state.json": "1093226c52faa6c7814446d78ebc19584b7109edefe71b8fcdad87ef2480de24",
-    "docs/Пояснительная_записка.docx": "fb7aade348e036af2993585bf6bbaa658b1c988bf6de239009a49f6e96a46f3b",
-    "docs/Пояснительная_записка.pdf": "de7122570d704001f0d96b63ad5bc10995dde381dc17c59d2e2cf7f25214d9dd",
+    "_course.json": "7f3e30ee31f16861d2da70822b29195f4aab7d750c09b0bd1c33fcae1c6c6c56",
+    "_course_state.json": "9ad4ff288222177a80d60abd16ec0e2d391a802d85e2605785bc4d7a3711e1e8",
+    "docs/Пояснительная_записка.docx": "0fcaa2ac9b6948116f200bb301eabade540024f4adc60b3f3b300142f6f61db9",
+    "docs/Пояснительная_записка.pdf": "e7141c955868177ff513cf6d06c3a77da3a7462abdeed52f3bddb7cb9d5c1030",
     "docs/slides.json": "b86867a3854e4d99f85f54c9c6826b0de829b45d0421e6bd00bc325297410a38",
     "docs/requirements.json": "4e714acf7023737d824f5008cfddd5b7fe3771b5c026f7a20c9c3b6ac82f22cd",
-    "docs/screenshots/01-catalog.png": "18241c354e0777c15e596b168293f886212290ba171f08d5fcad952aee533501"
+    "docs/screenshots/01-catalog.png": "18241c354e0777c15e596b168293f886212290ba171f08d5fcad952aee533501",
+    "docs/screenshots/01b-catalog-grid.png": "48c051a99b633199853d37e9b07530d362b032d41b41ec9925086cb3c43886a5",
+    "docs/screenshots/02-workspace-guest.png": "794a109268d243f3cb86322ed46979a0e402730941e037e6e948e5245622874e",
+    "docs/screenshots/03-login.png": "c4c17c0546e482425fb7c938281e7a0ee9595275f4740ec593dfcc6b8edb35b7",
+    "docs/screenshots/04-workspace-proved.png": "cd939d8a936e05e43823d9e2f9af2b0bdc6566495b1881b9bed6e0bea8904e5a",
+    "docs/screenshots/05-autoproof.png": "38f543baab6b98671fb06c2fd99adf845c9fc4d5d47029fce9c00982beeab36d",
+    "docs/screenshots/06-attempts.png": "5e035bebfbf9b6d65ba9a571534d01eaf00a1aabc14f0e292ebabd7153ba10b2"
   },
   "errors": [],
   "warnings": [
     "volume",
     "images",
-    "commands"
+    "command:tests",
+    "traceability"
   ]
 }
