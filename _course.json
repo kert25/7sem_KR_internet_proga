@@ -26,7 +26,12 @@
     "volume": {
       "min_pages": 20,
       "max_pages": 25,
-      "measure": "main_text"
+      "measure": "main_text",
+      "acknowledge": {
+        "pages": 27,
+        "reason": "объём согласован: у одногруппников примерно столько же",
+        "by": "пользователь, 2026-12-02"
+      }
     },
     "sections": [
       {
