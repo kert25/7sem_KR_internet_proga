@@ -1,6 +1,6 @@
 {
   "schema": "course-works/quality-gate/1",
-  "checked_at": "2026-12-03T17:42:36Z",
+  "checked_at": "2026-12-04T07:05:24Z",
   "checks": [
     {
       "name": "config",
@@ -103,14 +103,19 @@
       "detail": "доклад 773 слов ≈ 5.9 мин"
     },
     {
+      "name": "review",
+      "status": "ok",
+      "detail": "рецензия на месте"
+    },
+    {
       "name": "evidence",
       "status": "ok",
       "detail": "привязано 7 из 7 снимков к версии DOCX"
     },
     {
       "name": "command:tests",
-      "status": "warning",
-      "detail": "«.venv\\Scripts\\python.exe -m pytest backend -q»: проверено 22 из 28, 6 не выполнимо в этой среде (engine_unavailable)"
+      "status": "ok",
+      "detail": "«.venv\\Scripts\\python.exe -m pytest backend -q» — код 0 (пройдено 28 из 28)"
     },
     {
       "name": "traceability",
@@ -317,7 +322,6 @@
   "warnings": [
     "volume",
     "images",
-    "command:tests",
     "traceability"
   ]
 }
