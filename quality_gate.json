@@ -1,11 +1,17 @@
 {
   "schema": "course-works/quality-gate/1",
-  "checked_at": "2026-12-04T07:05:24Z",
+  "checked_at": "2026-12-16T13:00:54Z",
+  "mode": "строгий",
   "checks": [
     {
       "name": "config",
       "status": "ok",
       "detail": "тема, студент, группа, дисциплина и методичка заполнены"
+    },
+    {
+      "name": "builder",
+      "status": "ok",
+      "detail": "копии сборщика в проекте нет — сборка идёт командой проекта"
     },
     {
       "name": "structure",
@@ -23,44 +29,14 @@
       "detail": "A4, поля, Times New Roman 14, интервал 21 pt, номер страницы по «center» с 2-й страницы"
     },
     {
-      "name": "fonts",
-      "status": "ok",
-      "detail": "заголовки и PDF набраны Times New Roman"
-    },
-    {
-      "name": "freshness",
-      "status": "ok",
-      "detail": "DOCX и PDF новее исходников"
-    },
-    {
-      "name": "title-page",
-      "status": "ok",
-      "detail": "титульный лист и бланк задания заполнены"
-    },
-    {
       "name": "volume",
       "status": "warning",
-      "detail": "основной текст 27 стр. (с 4 по 30): больше 25 — отклонение принято и подтверждено: согласовано с руководителем"
+      "detail": "основной текст 37 стр. (с 4 по 40): больше 25 — отклонение принято и подтверждено: согласовано с руководителем"
     },
     {
       "name": "figures",
       "status": "ok",
       "detail": "8 рисунков, подписи и ссылки на месте"
-    },
-    {
-      "name": "figure-order",
-      "status": "ok",
-      "detail": "ссылки стоят до рисунков и рядом с ними"
-    },
-    {
-      "name": "images",
-      "status": "warning",
-      "detail": "не используются в записке: docs/images/fig-attempts.png, docs/images/fig-login.png"
-    },
-    {
-      "name": "figure-spec",
-      "status": "ok",
-      "detail": "data-model: кегль после вставки ≈ 8.9 pt (при 16 см)"
     },
     {
       "name": "tables",
@@ -74,23 +50,23 @@
     },
     {
       "name": "bibliography",
-      "status": "ok",
-      "detail": "16 источников"
+      "status": "skip",
+      "detail": "в перечне разделов нет роли bibliography — проверка неприменима"
     },
     {
       "name": "appendix",
-      "status": "ok",
-      "detail": "листинг: 585 строк монокодом"
+      "status": "skip",
+      "detail": "в перечне разделов нет роли appendix — проверка неприменима"
     },
     {
       "name": "stages",
-      "status": "ok",
-      "detail": "стадии ТЗ, эскизный, технический, рабочий проект и внедрение отражены"
+      "status": "skip",
+      "detail": "в перечне разделов нет роли stages — проверка неприменима"
     },
     {
       "name": "control-example",
-      "status": "ok",
-      "detail": "контрольный пример: 3078 знаков с результатами"
+      "status": "skip",
+      "detail": "в перечне разделов нет роли control_example — проверка неприменима"
     },
     {
       "name": "presentation",
@@ -114,17 +90,47 @@
     },
     {
       "name": "command:tests",
-      "status": "ok",
-      "detail": "«.venv\\Scripts\\python.exe -m pytest backend -q» — код 0 (пройдено 28 из 28)"
+      "status": "error",
+      "detail": "«.venv\\Scripts\\python.exe -m pytest backend -q» код 1\nThe system cannot find the path specified."
     },
     {
       "name": "traceability",
       "status": "warning",
       "detail": "требования покрыты не полностью: FR-08: статус partial: требование реализовано или проверено не полностью"
+    },
+    {
+      "name": "fonts",
+      "status": "warning",
+      "detail": "Cambria — не Times New Roman: формула или вставленный фрагмент?"
+    },
+    {
+      "name": "freshness",
+      "status": "ok",
+      "detail": "DOCX и PDF новее исходников"
+    },
+    {
+      "name": "title-page",
+      "status": "ok",
+      "detail": "титульный лист и бланк задания заполнены"
+    },
+    {
+      "name": "figure-order",
+      "status": "ok",
+      "detail": "ссылки стоят до рисунков и рядом с ними"
+    },
+    {
+      "name": "images",
+      "status": "warning",
+      "detail": "не используются в записке: docs/images/fig-attempts.png, docs/images/fig-login.png"
+    },
+    {
+      "name": "figure-spec",
+      "status": "ok",
+      "detail": "1 диаграмм сверены со спецификацией"
     }
   ],
   "pages": {
-    "total": 43,
+    "total": 53,
     "sections": {
       "ВВЕДЕНИЕ": {
         "start": 4,
@@ -133,42 +139,42 @@
       },
       "1 АНАЛИЗ ПРЕДМЕТНОЙ ОБЛАСТИ": {
         "start": 6,
-        "end": 9,
-        "pages": 4
+        "end": 11,
+        "pages": 6
       },
       "2 ТЕХНИЧЕСКОЕ ЗАДАНИЕ": {
-        "start": 10,
-        "end": 13,
-        "pages": 4
-      },
-      "3 МОДЕЛИРОВАНИЕ И РАЗРАБОТКА ВЕБ-ПРИЛОЖЕНИЯ": {
-        "start": 14,
-        "end": 20,
-        "pages": 7
-      },
-      "4 ОПИСАНИЕ ВЕБ-ПРИЛОЖЕНИЯ": {
-        "start": 21,
-        "end": 23,
-        "pages": 3
-      },
-      "5 ИНСТРУКЦИЯ ПО ЭКСПЛУАТАЦИИ ВЕБ-ПРИЛОЖЕНИЯ": {
-        "start": 24,
-        "end": 28,
+        "start": 12,
+        "end": 16,
         "pages": 5
       },
+      "3 МОДЕЛИРОВАНИЕ И РАЗРАБОТКА ВЕБ-ПРИЛОЖЕНИЯ": {
+        "start": 17,
+        "end": 26,
+        "pages": 10
+      },
+      "4 ОПИСАНИЕ ВЕБ-ПРИЛОЖЕНИЯ": {
+        "start": 27,
+        "end": 31,
+        "pages": 5
+      },
+      "5 ИНСТРУКЦИЯ ПО ЭКСПЛУАТАЦИИ ВЕБ-ПРИЛОЖЕНИЯ": {
+        "start": 32,
+        "end": 38,
+        "pages": 7
+      },
       "ЗАКЛЮЧЕНИЕ": {
-        "start": 29,
-        "end": 30,
+        "start": 39,
+        "end": 40,
         "pages": 2
       },
       "СПИСОК ИСПОЛЬЗОВАННОЙ ЛИТЕРАТУРЫ": {
-        "start": 31,
-        "end": 32,
+        "start": 41,
+        "end": 42,
         "pages": 2
       },
       "ПРИЛОЖЕНИЕ А. ЛИСТИНГ КЛЮЧЕВЫХ МОДУЛЕЙ": {
-        "start": 33,
-        "end": 43,
+        "start": 43,
+        "end": 53,
         "pages": 11
       }
     },
@@ -304,12 +310,12 @@
     }
   ],
   "manifest": {
-    "_course.json": "84ad0400b88624e01bb85393000f880b6f1c7bd41b80a5a91c39199169a48cb6",
-    "_course_state.json": "4c8be22cb08085e1d0c6e239f449002a4f260bf673c397358064b808ce28fdc2",
-    "docs/Пояснительная_записка.docx": "3343164f043bc674f398fa52d7ad7b99ad497f6755e64eddc79b1c48642dbfb0",
-    "docs/Пояснительная_записка.pdf": "4337344c4616f7d9bf95222042376edb1acb822cceab730861cde69e333de704",
-    "docs/slides.json": "b86867a3854e4d99f85f54c9c6826b0de829b45d0421e6bd00bc325297410a38",
-    "docs/requirements.json": "4e714acf7023737d824f5008cfddd5b7fe3771b5c026f7a20c9c3b6ac82f22cd",
+    "_course.json": "356a1f157c8cc575ee6b7ab3d5b59355c583ce4e375f68e40e704ab912e1903a",
+    "_course_state.json": "4f62a292efca053af0dd7d3c6e20e18898c511250fa59704e07cb966d3d7e75e",
+    "docs/Пояснительная_записка.docx": "c8ce16cf05ea0e9a0637b877eb9bb7635107ccf0e41b0251d7b5c905541f2a17",
+    "docs/Пояснительная_записка.pdf": "e274035ce0537f4b372e35e8bd0ad076f68e16d41078a2b2ac7b6d6dac429e23",
+    "docs/slides.json": "bb887223c6729b0454ba77c6df1c0aa0460427cdc64fe09189b1a9f97f33fb6f",
+    "docs/requirements.json": "7a81fa05083b4842ba37001aca0428d31a658a220da67526498c32f65107cedd",
     "docs/screenshots/01-catalog.png": "18241c354e0777c15e596b168293f886212290ba171f08d5fcad952aee533501",
     "docs/screenshots/01b-catalog-grid.png": "48c051a99b633199853d37e9b07530d362b032d41b41ec9925086cb3c43886a5",
     "docs/screenshots/02-workspace-guest.png": "794a109268d243f3cb86322ed46979a0e402730941e037e6e948e5245622874e",
@@ -318,10 +324,20 @@
     "docs/screenshots/05-autoproof.png": "38f543baab6b98671fb06c2fd99adf845c9fc4d5d47029fce9c00982beeab36d",
     "docs/screenshots/06-attempts.png": "5e035bebfbf9b6d65ba9a571534d01eaf00a1aabc14f0e292ebabd7153ba10b2"
   },
-  "errors": [],
+  "errors": [
+    "command:tests"
+  ],
   "warnings": [
     "volume",
-    "images",
-    "traceability"
+    "traceability",
+    "fonts",
+    "images"
+  ],
+  "wip": [],
+  "skipped": [
+    "bibliography",
+    "appendix",
+    "stages",
+    "control-example"
   ]
 }
