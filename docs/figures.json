@@ -1,5 +1,8 @@
 {
-  "style": {"font": 15, "title": 17},
+  "style": {
+    "font": 20,
+    "title": 22
+  },
   "figures": [
     {
       "name": "data-model",
@@ -8,45 +11,102 @@
         {
           "name": "users",
           "x": 20,
-          "y": 30,
-          "w": 230,
-          "columns": ["id PK", "email UNIQUE", "display_name", "password_hash", "role", "…"]
+          "y": 220,
+          "w": 270,
+          "columns": [
+            "id PK",
+            "email UNIQUE",
+            "display_name",
+            "password_hash",
+            "role",
+            "created_at"
+          ]
         },
         {
           "name": "user_sessions",
-          "x": 520,
-          "y": 30,
-          "w": 230,
-          "columns": ["token_fingerprint PK", "user_id FK", "expires_at", "…"]
+          "x": 20,
+          "y": 10,
+          "w": 270,
+          "columns": [
+            "token_fingerprint PK",
+            "user_id FK",
+            "created_at",
+            "expires_at"
+          ]
         },
         {
           "name": "algorithms",
-          "x": 20,
-          "y": 280,
-          "w": 230,
-          "columns": ["id PK", "slug UNIQUE", "title", "proof_template", "…"]
+          "x": 810,
+          "y": 220,
+          "w": 270,
+          "columns": [
+            "id PK",
+            "slug UNIQUE",
+            "title",
+            "proof_template",
+            "auto_proof_hints",
+            "…"
+          ]
         },
         {
           "name": "proof_attempts",
-          "x": 270,
-          "y": 180,
-          "w": 230,
-          "columns": ["id PK", "user_id FK", "algorithm_id FK", "title", "…"]
+          "x": 410,
+          "y": 40,
+          "w": 270,
+          "columns": [
+            "id PK",
+            "user_id FK",
+            "algorithm_id FK",
+            "title",
+            "proof_code",
+            "…"
+          ]
         },
         {
           "name": "proof_runs",
-          "x": 270,
-          "y": 450,
-          "w": 230,
-          "columns": ["id PK", "attempt_id FK", "mode", "status", "duration_ms"]
+          "x": 410,
+          "y": 380,
+          "w": 270,
+          "columns": [
+            "id PK",
+            "user_id FK",
+            "algorithm_id FK",
+            "attempt_id FK",
+            "mode",
+            "status",
+            "duration_ms",
+            "…"
+          ]
         }
       ],
       "relations": [
-        {"from": "users", "to": "user_sessions"},
-        {"from": "users", "to": "proof_attempts"},
-        {"from": "algorithms", "to": "proof_attempts"},
-        {"from": "proof_attempts", "to": "proof_runs"}
-      ]
+        {
+          "from": "users",
+          "to": "user_sessions"
+        },
+        {
+          "from": "users",
+          "to": "proof_attempts"
+        },
+        {
+          "from": "users",
+          "to": "proof_runs"
+        },
+        {
+          "from": "algorithms",
+          "to": "proof_attempts"
+        },
+        {
+          "from": "algorithms",
+          "to": "proof_runs"
+        },
+        {
+          "from": "proof_attempts",
+          "to": "proof_runs"
+        }
+      ],
+      "renderer": "project",
+      "source": "docs/diagrams/data-model.drawio"
     }
   ]
 }

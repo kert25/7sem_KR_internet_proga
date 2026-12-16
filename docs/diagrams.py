@@ -1,9 +1,10 @@
-"""Generate the diagrams used in the explanatory note.
+"""Generate the architecture and flow diagrams used in the explanatory note.
 
-The figures are drawn with Pillow on a compact canvas so that the text stays
-readable when the picture is inserted into the document at 16 cm width. The
-canvas is cropped to the drawn content, so there is no empty band under a
-diagram. Run from the repository root:
+The ER diagram is maintained as an editable draw.io source in
+``docs/diagrams/data-model.drawio`` and exported with draw.io Desktop to
+``docs/images/data-model.png``. The remaining figures are drawn with Pillow
+on a compact canvas so that the text stays readable when the picture is
+inserted into the document at 16 cm width. Run from the repository root:
 
     python docs/diagrams.py
 """
@@ -281,63 +282,6 @@ def architecture() -> None:
     canvas.save("architecture.png")
 
 
-def data_model() -> None:
-    canvas = Canvas(780, 660)
-
-    def table(x: int, y: int, w: int, title: str, rows: list[str]) -> int:
-        header = 36
-        row_height = 24
-        height = header + row_height * len(rows) + 10
-        canvas.box(x, y, w, height, fill="white")
-        canvas.draw.rounded_rectangle(
-            (x * SCALE, y * SCALE, (x + w) * SCALE, (y + header) * SCALE),
-            radius=9 * SCALE,
-            fill=ACCENT_SOFT,
-            corners=(True, True, False, False),
-        )
-        canvas.text(x + 12, y + 9, title, size=17, bold=True, fill=ACCENT)
-        for index, row in enumerate(rows):
-            name, _, mark = row.partition(" ")
-            canvas.text(x + 12, y + header + 6 + index * row_height, name, size=15, fill=INK)
-            if mark:
-                canvas.text(x + w - 10, y + header + 6 + index * row_height, mark, size=13,
-                            fill=MUTED, anchor="ra")
-        return height
-
-    table(
-        20, 30, 200, "users",
-        ["id PK", "email UNIQUE", "display_name", "password_hash", "role", "…"],
-    )
-    table(540, 30, 220, "user_sessions",
-          ["token_fingerprint PK", "user_id FK", "expires_at", "…"])
-
-    table(
-        20, 280, 200, "algorithms",
-        ["id PK", "slug UNIQUE", "title", "proof_template", "…"],
-    )
-    table(
-        300, 180, 220, "proof_attempts",
-        ["id PK", "user_id FK", "algorithm_id FK", "title", "…"],
-    )
-    table(
-        300, 450, 220, "proof_runs",
-        ["id PK", "attempt_id FK", "mode", "status", "duration_ms"],
-    )
-
-    # users → user_sessions
-    canvas.relation([(220, 80), (538, 80)])
-    # users → proof_attempts (ортогональный обход между таблицами)
-    canvas.relation([(220, 150), (260, 150), (260, 240), (298, 240)],
-                    start_label=None, end_label=None)
-    # algorithms → proof_attempts
-    canvas.relation([(220, 320), (260, 320), (260, 300), (298, 300)],
-                    start_label=None, end_label=None)
-    # proof_attempts → proof_runs
-    canvas.relation([(410, 346), (410, 448)])
-
-    canvas.save("data-model.png")
-
-
 def verification_flow() -> None:
     canvas = Canvas(1000, 800)
 
@@ -448,6 +392,5 @@ def auto_proof_flow() -> None:
 
 if __name__ == "__main__":
     architecture()
-    data_model()
     verification_flow()
     auto_proof_flow()
